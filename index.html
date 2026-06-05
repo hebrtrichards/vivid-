@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="theme-color" content="#080816"/>
+<title>Vivid ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+:root{--bg:#080816;--s1:#12122A;--s2:#1A1A38;--s3:#22224A;--p:#7C3AED;--pl:#A78BFA;--pd:rgba(124,58,237,.14);--r:#E11D48;--rl:#FB7185;--rd:rgba(225,29,72,.12);--t:#0EA5E9;--g:#10B981;--a:#F59E0B;--al:#FCD34D;--tx1:#F1F5F9;--tx2:#94A3B8;--tx3:#475569;--bo:rgba(255,255,255,.07);--bo2:rgba(255,255,255,.13);--nav:68px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#000}
+body{font-family:'Inter',-apple-system,sans-serif;background:#000;color:var(--tx1);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#root{display:flex;justify-content:center;min-height:100dvh;background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(124,58,237,.10) 0%,transparent 70%)}
+.pw{width:100%;max-width:430px;min-height:100dvh;background:var(--bg);position:relative;overflow-x:hidden}
+.page{min-height:100dvh;padding-bottom:calc(var(--nav) + 12px);overflow-y:auto}
+.sb{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:600;color:var(--tx3);position:sticky;top:0;z-index:20;background:var(--bg)}
+.nav{position:fixed;bottom:0;width:100%;max-width:430px;height:var(--nav);background:rgba(12,12,30,.94);backdrop-filter:blur(24px);border-top:1px solid var(--bo);display:flex;align-items:center;justify-content:space-around;z-index:100}
+.nb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 20px;cursor:pointer;background:none;border:none;color:inherit;position:relative;transition:transform .15s;font-family:inherit}
+.nb:active{transform:scale(.9)}
+.nb .ico{font-size:22px;line-height:1}
+.nb .lbl{font-size:10px;font-weight:500;color:var(--tx3);transition:color .2s}
+.nb.on .lbl{color:var(--pl)}
+.nd{width:4px;height:4px;border-radius:50%;background:var(--p);position:absolute;bottom:2px}
+.t-hero{font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-1px}
+.t-h1{font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-.5px}
+.t-h2{font-size:20px;font-weight:700;line-height:1.3}
+.t-h3{font-size:16px;font-weight:600;line-height:1.4}
+.t-body{font-size:14px;font-weight:400;line-height:1.65;color:var(--tx2)}
+.t-sm{font-size:12px;font-weight:400;color:var(--tx3)}
+.card{background:var(--s1);border-radius:16px;border:1px solid var(--bo);overflow:hidden}
+.mc{position:relative;border-radius:24px;overflow:hidden;cursor:pointer;flex-shrink:0;transition:transform .2s}
+.mc:active{transform:scale(.97)}
+.mc img{width:100%;height:100%;object-fit:cover;display:block}
+.mc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.3) 45%,transparent 100%)}
+.mc-bd{position:absolute;bottom:0;left:0;right:0;padding:14px 14px 16px}
+.mc-tt{font-size:14px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:4px}
+.mc-sb{font-size:11px;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:4px}
+.mc-mo{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:16px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:11px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.08);color:var(--tx2);border:1px solid var(--bo)}
+.tag-p{background:var(--pd);color:var(--pl);border-color:rgba(124,58,237,.25)}
+.tag-r{background:var(--rd);color:var(--rl);border-color:rgba(225,29,72,.25)}
+.tag-g{background:rgba(16,185,129,.12);color:#34D399;border-color:rgba(16,185,129,.25)}
+.tag-b{background:rgba(14,165,233,.12);color:#38BDF8;border-color:rgba(14,165,233,.25)}
+.tag-a{background:rgba(245,158,11,.12);color:var(--al);border-color:rgba(245,158,11,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:100px;font-size:15px;font-weight:700;cursor:pointer;border:none;transition:transform .15s,opacity .15s;width:100%;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 4px 20px rgba(124,58,237,.35)}
+.btn-r{background:var(--r);color:#fff;box-shadow:0 4px 20px rgba(225,29,72,.3)}
+.btn-gh{background:rgba(255,255,255,.07);color:var(--tx2);border:1px solid var(--bo)}
+.btn-sm{padding:9px 18px;font-size:13px;width:auto}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;padding:0 20px;margin-bottom:12px}
+.see-all{font-size:12px;font-weight:600;color:var(--pl);background:none;border:none;cursor:pointer;font-family:inherit}
+.hsc{display:flex;gap:12px;padding:0 20px 4px;overflow-x:auto;scrollbar-width:none}
+.hsc::-webkit-scrollbar{display:none}
+.pbar{background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+.pbar-f{height:100%;border-radius:100px}
+.inp{width:100%;background:var(--s2);border:1px solid var(--bo);border-radius:10px;padding:12px 16px;color:var(--tx1);font-size:14px;font-family:inherit;outline:none;resize:none;transition:border-color .2s}
+.inp:focus{border-color:rgba(124,58,237,.5)}
+.inp::placeholder{color:var(--tx3)}
+.srch{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--bo);border-radius:100px;padding:11px 18px;margin:0 20px;transition:border-color .2s}
+.srch:focus-within{border-color:rgba(124,58,237,.4)}
+.srch input{background:none;border:none;outline:none;font-size:14px;color:var(--tx1);width:100%;font-family:inherit}
+.srch input::placeholder{color:var(--tx3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.chips{display:flex;gap:8px;padding:12px 20px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:7px 16px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;background:var(--s1);border:1px solid var(--bo);color:var(--tx2);font-family:inherit}
+.chip.on{background:var(--pd);border-color:rgba(124,58,237,.35);color:var(--pl)}
+.av{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--t));display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--p)}
+.streak{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);border-radius:100px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--al)}
+.lvl{display:inline-flex;align-items:center;gap:6px;background:var(--pd);border:1px solid rgba(124,58,237,.28);border-radius:100px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--pl)}
+.badge{background:var(--s1);border:1px solid var(--bo);border-radius:14px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.badge.on{border-color:rgba(124,58,237,.35);background:var(--pd)}
+.badge.off{opacity:.38}
+.ml{display:flex;align-items:center;gap:13px;padding:12px 20px;cursor:pointer}
+.ml:hover{background:rgba(255,255,255,.03)}
+.ml img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.ob-wrap{min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+.ob-dots{display:flex;gap:8px;justify-content:center;padding-top:52px}
+.ob-dot{width:6px;height:6px;border-radius:50%;background:var(--bo2);transition:all .3s}
+.ob-dot.on{width:20px;border-radius:3px;background:var(--p)}
+.ii{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--bo);border-radius:16px;padding:14px 16px;cursor:pointer;width:100%;text-align:left;font-family:inherit;transition:border-color .2s,background .2s}
+.ii.ck{border-color:rgba(124,58,237,.3);background:var(--pd)}
+.ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;margin-left:auto;flex-shrink:0;border:2px solid var(--bo2);transition:all .2s}
+.ic.on{background:var(--p);border-color:var(--p);color:white}
+.qcard{margin:0 20px;border-radius:32px;padding:22px 20px;position:relative;overflow:hidden}
+.dph{position:relative;height:52vh;min-height:280px;max-height:420px}
+.dph img{width:100%;height:100%;object-fit:cover;display:block}
+.dpo{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,22,.5) 0%,transparent 30%,transparent 55%,rgba(8,8,22,.95) 85%,var(--bg) 100%)}
+.db{position:absolute;top:50px;left:16px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;border:1px solid rgba(255,255,255,.15);color:white}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.au{animation:fadeUp .4s ease both}
+::-webkit-scrollbar{width:0;height:0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useMemo } = React;
+
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const user = { name:'Edu', avatar:'🧭', level:12, levelName:'Memorialista', nextLevelName:'Cronista', xp:2340, xpMax:3000, streak:21, totalMemories:347, totalPlaces:48, totalPeople:12, joinDate:'Mar 2026' };
+
+const memories = [
+  { id:'1', title:'Pôr do sol no Ibirapuera', date:'2026-06-01', dateDisplay:'Ontem', location:'Parque Ibirapuera, SP', photo:'https://picsum.photos/seed/sunset-park-sp/600/800', mood:'Grato', moodEmoji:'🌅', music:{title:'Golden Hour',artist:'JVKE'}, people:[], weather:'🌅 22°C', tags:['parque','pôr do sol','solo','gratidão'], note:'Saí cedo do escritório e fui de bike até o Ibi. Fiquei até o sol se pôr completamente. São Paulo tem dessas.', color:'#F59E0B', photos:['https://picsum.photos/seed/ibi-1/400/300','https://picsum.photos/seed/ibi-2/400/300'] },
+  { id:'2', title:'Café da manhã no Paulista', date:'2026-06-02', dateDisplay:'Hoje', location:'Av. Paulista, São Paulo', photo:'https://picsum.photos/seed/coffee-morning/600/800', mood:'Tranquilo', moodEmoji:'😌', music:{title:'Breathe (2 AM)',artist:'Anna Nalick'}, people:[], weather:'☀️ 24°C', tags:['café','solo','manhã','livro'], note:'Terça de sol no Starbucks da Paulista. Terminei o livro que estava na cabeceira há meses. O café estava perfeito.', color:'#7C3AED', photos:['https://picsum.photos/seed/coffee-1/400/300'] },
+  { id:'3', title:'Show do Tame Impala', date:'2026-05-28', dateDisplay:'28 mai', location:'Allianz Parque, SP', photo:'https://picsum.photos/seed/concert-lights/600/800', mood:'Eufórico', moodEmoji:'🤩', music:{title:'Let It Happen',artist:'Tame Impala'}, people:['Ana Lima','Pedro M.'], weather:'🌙 19°C', tags:['show','música','amigos','especial'], note:'Finalmente! 6 anos esperando esse show. "Let It Happen" ao vivo foi uma experiência fora desse mundo.', color:'#0369A1', photos:['https://picsum.photos/seed/show-1/400/300','https://picsum.photos/seed/show-2/400/300'] },
+  { id:'4', title:'Trilha da Pedra Grande', date:'2026-05-18', dateDisplay:'18 mai', location:'Parque da Cantareira, SP', photo:'https://picsum.photos/seed/forest-hike/600/800', mood:'Revigorado', moodEmoji:'🌿', music:{title:'Motion Picture Soundtrack',artist:'Radiohead'}, people:['Pedro M.'], weather:'⛅ 18°C', tags:['natureza','trilha','fim de semana'], note:'Acordamos às 5h30 e valeu cada minuto. A névoa da manhã na mata fechada é uma das coisas mais bonitas.', color:'#059669', photos:['https://picsum.photos/seed/hike-1/400/300'] },
+  { id:'5', title:'Aniversário da Carol', date:'2026-05-10', dateDisplay:'10 mai', location:'Restaurante Maní, SP', photo:'https://picsum.photos/seed/birthday-dinner-sp/600/800', mood:'Feliz', moodEmoji:'🎉', music:{title:'Lovely Day',artist:'Bill Withers'}, people:['Carol S.','Ana Lima','Pedro M.'], weather:'🌙 21°C', tags:['aniversário','amigos','jantar','especial'], note:'Surpresa deu certo, ela ficou em choque. Degustação no Maní foi incrível.', color:'#E11D48', photos:[] },
+  { id:'6', title:'Praia em Ubatuba', date:'2026-04-26', dateDisplay:'26 abr', location:'Praia Vermelha, Ubatuba', photo:'https://picsum.photos/seed/beach-tropical/600/800', mood:'Sereno', moodEmoji:'🌊', music:{title:'Soul Meeting',artist:'Stan Getz'}, people:[], weather:'🌤️ 28°C', tags:['praia','sol','solo','mar'], note:'Fim de semana sozinho em Ubatuba. Desconectei completamente. Acordei com o barulho das ondas.', color:'#0EA5E9', photos:['https://picsum.photos/seed/beach-1/400/300','https://picsum.photos/seed/beach-2/400/300'] },
+  { id:'7', title:'Paris — Torre Eiffel à noite', date:'2025-12-23', dateDisplay:'23 dez 2025', location:'Champ de Mars, Paris', photo:'https://picsum.photos/seed/paris-eiffel-night/600/800', mood:'Encantado', moodEmoji:'✨', music:{title:'La Vie en Rose',artist:'Édith Piaf'}, people:[], weather:'❄️ 4°C', tags:['viagem','paris','noite','especial'], note:'Fui até a Torre e fiquei parado uns 20 minutos só olhando. Aquele pisca-pisca às 22h é incrível.', color:'#9333EA', photos:['https://picsum.photos/seed/paris-1/400/300'] },
+  { id:'8', title:'Natal em família', date:'2025-12-25', dateDisplay:'25 dez 2025', location:'Casa da vó, Campinas', photo:'https://picsum.photos/seed/christmas-home/600/800', mood:'Aconchegante', moodEmoji:'🎄', music:{title:'White Christmas',artist:'Frank Sinatra'}, people:['Família'], weather:'🌤️ 26°C', tags:['natal','família','tradição'], note:'Cheiro de bolo de milho da vó. Aquele almoço que dura até às 17h.', color:'#E11D48', photos:[] },
+  { id:'9', title:'Primeiro dia no novo trabalho', date:'2026-02-03', dateDisplay:'3 fev', location:'Vila Olímpia, São Paulo', photo:'https://picsum.photos/seed/office-new-day/600/800', mood:'Animado', moodEmoji:'💼', music:{title:'Good as Hell',artist:'Lizzo'}, people:[], weather:'🌦️ 20°C', tags:['trabalho','novo começo','marco'], note:'Fui de bicicleta. A galera foi super receptiva.', color:'#7C3AED', photos:[] },
+  { id:'10', title:'Museu do Ipiranga', date:'2026-04-12', dateDisplay:'12 abr', location:'Parque da Independência, SP', photo:'https://picsum.photos/seed/museum-classical/600/800', mood:'Contemplativo', moodEmoji:'🏛️', music:{title:'Clair de Lune',artist:'Debussy'}, people:['Ana Lima'], weather:'🌤️ 22°C', tags:['cultura','museu','arte'], note:'Depois da reforma ficou lindo demais. Passamos 3h lá e ainda não vimos tudo.', color:'#B45309', photos:[] },
+];
+
+const oneYearAgo = { id:'y1', title:'Descobrindo Pinheiros', date:'2025-06-04', dateDisplay:'4 jun 2025', location:'Pinheiros, São Paulo', photo:'https://picsum.photos/seed/neighborhood-sp/600/800', mood:'Curioso', moodEmoji:'🗺️', music:{title:'Stolen Dance',artist:'Milky Chance'}, people:[], weather:'☁️ 20°C', tags:['cidade','exploração','caminhada'], note:'Passei a tarde andando pelo Baixo Pinheiros sem destino. Descobri uma livraria escondida e tomei o melhor suco de laranja da vida.', color:'#0369A1', photos:[] };
+
+const questions = [
+  { id:'q1', question:'Qual foi o melhor presente que você já ganhou na vida?', category:'🎁 Infância & afeto', color:'#E11D48', answered:false, xp:25, hint:'Pode ser material ou não — um momento, uma palavra...' },
+  { id:'q2', question:'Descreva um cheiro que te transporta imediatamente para a infância.', category:'👃 Sentidos & memória', color:'#7C3AED', answered:true, answer:'Cheiro de bolo de laranja da minha avó. Toda vez que sinto esse cheiro, estou instantaneamente na cozinha dela em Campinas, com 7 anos.', answeredDate:'2026-06-03', xp:25 },
+  { id:'q3', question:'Qual música te faz chorar de emoção toda vez que toca?', category:'🎵 Música & emoção', color:'#0369A1', answered:true, answer:'"The Night Will Always Win" do James. Ouvi numa fase difícil e ficou marcada. Cada vez que toca é como rever um velho amigo.', answeredDate:'2026-06-02', xp:25 },
+  { id:'q4', question:'Se você pudesse reviver um único dia da sua vida, qual seria?', category:'⏳ Tempo & escolha', color:'#059669', answered:false, xp:30 },
+];
+
+const achievements = [
+  { id:'a1', emoji:'🔥', name:'Streak 21', desc:'21 dias seguidos', unlocked:true },
+  { id:'a2', emoji:'🌍', name:'Explorador', desc:'10+ cidades', unlocked:true },
+  { id:'a3', emoji:'🎵', name:'Trilha Sonora', desc:'50+ músicas', unlocked:true },
+  { id:'a4', emoji:'📸', name:'Fotógrafo', desc:'100+ fotos', unlocked:true },
+  { id:'a5', emoji:'✍️', name:'Narrador', desc:'25+ notas', unlocked:false },
+  { id:'a6', emoji:'👥', name:'Conector', desc:'10+ pessoas', unlocked:false },
+];
+
+const emotionalThemes = [
+  {name:'Aventura & natureza',pct:78,emoji:'🌿'},
+  {name:'Conexão & amigos',pct:72,emoji:'👥'},
+  {name:'Música & cultura',pct:68,emoji:'🎵'},
+  {name:'Momentos solo',pct:61,emoji:'🧘'},
+  {name:'Viagem & descoberta',pct:55,emoji:'✈️'},
+];
+
+const integrations = [
+  {emoji:'📅',name:'Agenda',desc:'Eventos e compromissos',color:'#0369A1'},
+  {emoji:'📷',name:'Fotos',desc:'Momentos visuais',color:'#7C3AED'},
+  {emoji:'🎵',name:'Spotify',desc:'A trilha sonora do dia',color:'#059669'},
+  {emoji:'📍',name:'Mapas',desc:'Lugares que você visitou',color:'#E11D48'},
+  {emoji:'❤️',name:'Saúde',desc:'Seu bem-estar diário',color:'#F59E0B'},
+];
+
+// ─── STATUS BAR ───────────────────────────────────────────────────────────────
+function SB() {
+  return (
+    <div className="sb">
+      <span>9:41</span>
+      <span style={{display:'flex',gap:6,alignItems:'center',fontSize:11}}>●●● WiFi 🔋</span>
+    </div>
+  );
+}
+
+// ─── BOTTOM NAV ───────────────────────────────────────────────────────────────
+function Nav({cur, go}) {
+  const items = [{id:'home',ico:'◈',lbl:'Hoje'},{id:'recall',ico:'⊙',lbl:'Recall'},{id:'meconta',ico:'✦',lbl:'Me Conta'},{id:'profile',ico:'◉',lbl:'Perfil'}];
+  return (
+    <nav className="nav">
+      {items.map(it => (
+        <button key={it.id} className={`nb ${cur===it.id?'on':''}`} onClick={()=>go(it.id)}>
+          <span className="ico">{it.ico}</span>
+          <span className="lbl">{it.lbl}</span>
+          {cur===it.id && <span className="nd"/>}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+// ─── MEMORY CARD ─────────────────────────────────────────────────────────────
+function MC({m, w=200, h=280, onClick}) {
+  return (
+    <div className="mc" style={{width:w,height:h}} onClick={()=>onClick&&onClick(m)}>
+      <img src={m.photo} alt={m.title} loading="lazy"/>
+      <div className="mc-ov"/>
+      <div className="mc-mo">{m.moodEmoji}</div>
+      <div className="mc-bd">
+        <div className="mc-tt">{m.title}</div>
+        <div className="mc-sb">📍 <span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',maxWidth:160}}>{m.location}</span></div>
+      </div>
+    </div>
+  );
+}
+
+function MCWide({m, onClick}) {
+  return (
+    <div className="mc" style={{height:200,borderRadius:20,width:'100%'}} onClick={()=>onClick&&onClick(m)}>
+      <img src={m.photo} alt={m.title}/>
+      <div className="mc-ov"/>
+      <div className="mc-mo">{m.moodEmoji}</div>
+      <div className="mc-bd">
+        <div className="mc-tt" style={{fontSize:16}}>{m.title}</div>
+        <div className="mc-sb">📅 {m.dateDisplay} · 📍 {m.location}</div>
+      </div>
+    </div>
+  );
+}
+
+// ─── ONBOARDING ───────────────────────────────────────────────────────────────
+function Onboarding({onDone}) {
+  const [step, setStep] = useState(0);
+  const [checked, setChecked] = useState(new Set([0,1,2]));
+  const [name, setName] = useState('Edu');
+  const next = () => setStep(s=>s+1);
+
+  const toggleInt = i => setChecked(prev => {
+    const n = new Set(prev); n.has(i)?n.delete(i):n.add(i); return n;
+  });
+
+  return (
+    <div className="ob-wrap">
+      <div className="ob-dots">
+        {[0,1,2].map(i=><div key={i} className={`ob-dot ${step===i?'on':''}`}/>)}
+      </div>
+
+      {step===0 && (
+        <div className="au" style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'40px 32px',textAlign:'center'}}>
+          <div style={{width:88,height:88,borderRadius:28,background:'linear-gradient(135deg,#7C3AED,#A78BFA)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:40,marginBottom:36,boxShadow:'0 8px 48px rgba(124,58,237,.5)'}}>✦</div>
+          <div style={{fontSize:11,fontWeight:800,letterSpacing:3,color:'#7C3AED',marginBottom:14,textTransform:'uppercase'}}>Vivid</div>
+          <h1 className="t-hero" style={{marginBottom:16}}>Suas memórias,<br/>ao seu jeito.</h1>
+          <p className="t-body" style={{marginBottom:52,maxWidth:300,fontSize:15,lineHeight:1.7}}>O Vivid captura sua vida automaticamente e transforma momentos em memórias para reviver.</p>
+          <div style={{width:'100%',display:'flex',flexDirection:'column',gap:10}}>
+            <button className="btn btn-p" onClick={next}>Começar agora</button>
+            <button className="btn btn-gh" onClick={next}>Já tenho conta — entrar</button>
+          </div>
+        </div>
+      )}
+
+      {step===1 && (
+        <div style={{flex:1,display:'flex',flexDirection:'column',padding:'20px 24px 32px'}}>
+          <div style={{textAlign:'center',marginBottom:28}}>
+            <div style={{fontSize:36,marginBottom:12}}>🔗</div>
+            <h2 className="t-h1" style={{marginBottom:8}}>Conecte seus apps</h2>
+            <p className="t-body" style={{fontSize:14}}>O Vivid tece sua história com os dados que você já produz</p>
+          </div>
+          <div style={{display:'flex',flexDirection:'column',gap:10,flex:1}}>
+            {integrations.map((int,i)=>(
+              <button key={int.name} className={`ii ${checked.has(i)?'ck':''}`} onClick={()=>toggleInt(i)}>
+                <div style={{width:44,height:44,borderRadius:13,background:int.color+'22',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22,flexShrink:0}}>{int.emoji}</div>
+                <div style={{flex:1}}>
+                  <div style={{fontWeight:600,fontSize:14,color:'var(--tx1)'}}>{int.name}</div>
+                  <div style={{fontSize:12,color:'var(--tx3)',marginTop:1}}>{int.desc}</div>
+                </div>
+                <div className={`ic ${checked.has(i)?'on':''}`}>{checked.has(i)&&'✓'}</div>
+              </button>
+            ))}
+          </div>
+          <div style={{paddingTop:20}}>
+            <button className="btn btn-p" onClick={next}>Continuar com {checked.size} integração{checked.size!==1?'ões':''}</button>
+            <p style={{textAlign:'center',marginTop:10,fontSize:12,color:'var(--tx3)'}}>Pode conectar mais depois</p>
+          </div>
+        </div>
+      )}
+
+      {step===2 && (
+        <div style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',padding:'40px 32px',textAlign:'center'}}>
+          <div style={{fontSize:72,marginBottom:24,lineHeight:1}}>🧭</div>
+          <h2 className="t-h1" style={{marginBottom:8}}>Como te chamamos?</h2>
+          <p className="t-body" style={{marginBottom:32,fontSize:14}}>Suas memórias são suas — queremos personalizar cada detalhe</p>
+          <input className="inp" value={name} onChange={e=>setName(e.target.value)} placeholder="Seu nome" style={{textAlign:'center',fontSize:22,fontWeight:700,marginBottom:36,borderRadius:'100px',padding:'16px 24px'}} autoFocus/>
+          {name.trim()&&(
+            <div style={{marginBottom:24,padding:'12px 20px',background:'var(--pd)',borderRadius:12,border:'1px solid rgba(124,58,237,.2)'}}>
+              <span style={{fontSize:13,color:'var(--pl)'}}>Olá, <strong>{name}</strong>! Suas memórias esperam por você ✦</span>
+            </div>
+          )}
+          <button className="btn btn-p" onClick={onDone} disabled={!name.trim()}>Entrar no Vivid ✦</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── HOME ────────────────────────────────────────────────────────────────────
+function Home({go}) {
+  const q = questions.find(q=>!q.answered)||questions[0];
+  return (
+    <div className="page" style={{overflowY:'auto'}}>
+      <SB/>
+      <div style={{padding:'8px 20px 20px',display:'flex',alignItems:'flex-start',justifyContent:'space-between'}}>
+        <div>
+          <p style={{fontSize:13,color:'var(--tx3)',marginBottom:4}}>{new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>
+          <h1 className="t-h1">Bom dia, {user.name} ✦</h1>
+        </div>
+        <div style={{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:6}}>
+          <div className="streak">🔥 {user.streak}</div>
+          <div className="lvl">Lv {user.level}</div>
+        </div>
+      </div>
+
+      {/* Me Conta card */}
+      <div className="qcard" style={{background:`linear-gradient(135deg,${q.color}22,${q.color}11)`,border:`1px solid ${q.color}33`,cursor:'pointer'}} onClick={()=>go('meconta')}>
+        <div style={{position:'absolute',top:-20,right:-12,fontSize:100,opacity:.06,lineHeight:1,fontWeight:900,pointerEvents:'none'}}>✦</div>
+        <div style={{display:'flex',alignItems:'flex-start',gap:12,marginBottom:12}}>
+          <div style={{fontSize:28,lineHeight:1,marginTop:2}}>✦</div>
+          <div style={{flex:1}}>
+            <div style={{fontSize:10,fontWeight:800,letterSpacing:1.2,textTransform:'uppercase',color:q.color,marginBottom:6}}>Me Conta · Pergunta do dia</div>
+            <p style={{fontSize:15,fontWeight:600,lineHeight:1.5,color:'var(--tx1)'}}>{q.question}</p>
+          </div>
+        </div>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+          <span className="tag" style={{background:q.color+'18',color:q.color,borderColor:q.color+'40'}}>{q.category}</span>
+          <span style={{fontSize:12,color:'var(--al)',fontWeight:600}}>+{q.xp} XP</span>
+        </div>
+      </div>
+
+      {/* Hoje */}
+      <div style={{marginTop:28}}>
+        <div className="sec-hd"><span className="t-h3">Hoje</span><button className="see-all">Ver tudo</button></div>
+        <div className="hsc">
+          {[memories[1],memories[0]].map(m=>(
+            <MC key={m.id} m={m} width={200} height={280} onClick={()=>go('detail',m)}/>
+          ))}
+          <div style={{width:200,height:280,borderRadius:24,flexShrink:0,border:'2px dashed var(--bo2)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:8,cursor:'pointer',color:'var(--tx3)',fontSize:13}}>
+            <div style={{width:44,height:44,borderRadius:13,background:'var(--s2)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>＋</div>
+            <span style={{textAlign:'center'}}>Registrar<br/>memória</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Há 1 Ano */}
+      <div style={{marginTop:28}}>
+        <div className="sec-hd">
+          <div><span className="t-h3">Há 1 Ano Atrás</span><div style={{fontSize:11,color:'var(--tx3)',marginTop:2}}>4 de junho de 2025</div></div>
+          <span className="tag tag-b">📅 Memória</span>
+        </div>
+        <div style={{padding:'0 20px'}}><MCWide m={oneYearAgo} onClick={(m)=>go('detail',m)}/></div>
+      </div>
+
+      {/* Recentes */}
+      <div style={{marginTop:28}}>
+        <div className="sec-hd"><span className="t-h3">Recentes</span><button className="see-all" onClick={()=>go('recall')}>Ver todas →</button></div>
+        {memories.slice(2,7).map(m=>(
+          <div key={m.id} className="ml" onClick={()=>go('detail',m)}>
+            <img src={m.photo} alt={m.title} style={{width:58,height:58,borderRadius:12,objectFit:'cover',flexShrink:0}} loading="lazy"/>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:14,fontWeight:600,whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{m.title}</div>
+              <div style={{fontSize:12,color:'var(--tx3)',marginTop:2}}>{m.dateDisplay} · {m.location}</div>
+              <div style={{display:'flex',gap:6,marginTop:5}}>
+                <span className="tag" style={{fontSize:10,padding:'2px 8px'}}>{m.moodEmoji} {m.mood}</span>
+                {m.music&&<span className="tag" style={{fontSize:10,padding:'2px 8px'}}>🎵 {m.music.title}</span>}
+              </div>
+            </div>
+            <span style={{color:'var(--tx3)',fontSize:18,flexShrink:0}}>›</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Wrapped teaser */}
+      <div style={{margin:'28px 20px 8px'}}>
+        <div style={{background:'linear-gradient(135deg,rgba(124,58,237,.15),rgba(14,165,233,.12))',border:'1px solid rgba(124,58,237,.2)',borderRadius:20,padding:'18px 20px',display:'flex',alignItems:'center',gap:16,cursor:'pointer'}}>
+          <div style={{fontSize:36}}>🌌</div>
+          <div style={{flex:1}}>
+            <div style={{fontWeight:700,fontSize:14,marginBottom:3}}>Vivid Wrapped 2025</div>
+            <div style={{fontSize:12,color:'var(--tx3)'}}>347 memórias · 48 lugares · 1 ano incrível</div>
+          </div>
+          <span style={{color:'var(--pl)',fontSize:20}}>›</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── MEMORY DETAIL ────────────────────────────────────────────────────────────
+function Detail({m, onBack, go}) {
+  const [full, setFull] = useState(false);
+  if(!m) return null;
+  const related = memories.filter(x=>x.id!==m.id&&(x.tags.some(t=>m.tags.includes(t))||x.people.some(p=>m.people.includes(p)))).slice(0,5);
+  const preview = m.note.slice(0,120);
+  const hasMore = m.note.length>120;
+
+  return (
+    <div style={{minHeight:'100dvh',background:'var(--bg)',paddingBottom:40}}>
+      <div className="dph">
+        <img src={m.photo} alt={m.title}/>
+        <div className="dpo"/>
+        <button className="db" onClick={onBack}>‹</button>
+        <div style={{position:'absolute',top:50,right:16,display:'flex',gap:8}}>
+          {['♥','↗'].map(ico=>(
+            <button key={ico} style={{width:38,height:38,borderRadius:'50%',background:'rgba(0,0,0,.5)',backdropFilter:'blur(10px)',border:'1px solid rgba(255,255,255,.15)',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,color:'white'}}>{ico}</button>
+          ))}
+        </div>
+        <div style={{position:'absolute',bottom:24,left:20}}>
+          <div style={{fontSize:13,color:'rgba(255,255,255,.65)',marginBottom:4}}>{new Date(m.date+'T00:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+          <h2 style={{fontSize:24,fontWeight:800,color:'#fff',lineHeight:1.2,textShadow:'0 2px 8px rgba(0,0,0,.5)'}}>{m.title}</h2>
+        </div>
+      </div>
+
+      <div style={{padding:'20px 20px 0'}}>
+        <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:16}}>
+          <span style={{fontSize:13,color:'var(--tx2)'}}>📍 {m.location}</span>
+          <span style={{color:'var(--bo2)'}}>·</span>
+          <span style={{fontSize:13,color:'var(--tx2)'}}>{m.weather}</span>
+        </div>
+        <div style={{display:'flex',gap:8,flexWrap:'wrap',marginBottom:20}}>
+          <span className="tag tag-p">{m.moodEmoji} {m.mood}</span>
+          {m.music&&<span className="tag tag-b">🎵 {m.music.title} — {m.music.artist}</span>}
+          {m.people.slice(0,2).map(p=><span key={p} className="tag tag-g">👤 {p}</span>)}
+        </div>
+
+        <div style={{height:1,background:'var(--bo)',marginBottom:20}}/>
+
+        <div style={{marginBottom:24}}>
+          <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:10}}>Nota</div>
+          <p style={{fontSize:15,lineHeight:1.75,color:'var(--tx2)'}}>
+            {full?m.note:preview}
+            {hasMore&&!full&&<button onClick={()=>setFull(true)} style={{background:'none',border:'none',color:'var(--pl)',fontWeight:600,cursor:'pointer',fontSize:13,marginLeft:4}}>...ler mais</button>}
+          </p>
+        </div>
+
+        <div style={{marginBottom:24}}>
+          <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:10}}>Tags</div>
+          <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>{m.tags.map(t=><span key={t} className="tag"># {t}</span>)}</div>
+        </div>
+
+        {m.photos&&m.photos.length>0&&(
+          <div style={{marginBottom:28}}>
+            <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:12}}>Fotos ({m.photos.length})</div>
+            <div className="hsc" style={{padding:'0 0 4px'}}>
+              {m.photos.map((url,i)=>(
+                <div key={i} style={{width:130,height:90,borderRadius:12,overflow:'hidden',flexShrink:0}}>
+                  <img src={url} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}} loading="lazy"/>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {related.length>0&&(
+          <div style={{marginBottom:20}}>
+            <div style={{height:1,background:'var(--bo)',marginBottom:24}}/>
+            <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:12}}>Memórias relacionadas</div>
+            <div className="hsc" style={{padding:'0 0 4px'}}>
+              {related.map(r=>(
+                <div key={r.id} style={{width:160,height:100,borderRadius:14,overflow:'hidden',flexShrink:0,position:'relative',cursor:'pointer'}} onClick={()=>go('detail',r)}>
+                  <img src={r.photo} alt={r.title} style={{width:'100%',height:'100%',objectFit:'cover'}} loading="lazy"/>
+                  <div style={{position:'absolute',inset:0,background:'linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%)'}}/>
+                  <div style={{position:'absolute',bottom:8,left:10,right:10,fontSize:11,fontWeight:600,color:'#fff',lineHeight:1.3}}>{r.title}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <button className="btn btn-gh" onClick={onBack} style={{marginTop:8}}>‹ Voltar</button>
+      </div>
+    </div>
+  );
+}
+
+// ─── RECALL ───────────────────────────────────────────────────────────────────
+const FILTERS = [{id:'all',label:'Todos'},{id:'people',label:'👤 Pessoas'},{id:'places',label:'📍 Lugares'},{id:'music',label:'🎵 Músicas'},{id:'solo',label:'🧘 Solo'},{id:'special',label:'✨ Especiais'}];
+
+function Recall({go}) {
+  const [q, setQ] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  const list = useMemo(()=>{
+    let res = memories;
+    if(q.trim()){
+      const qq=q.toLowerCase();
+      res=res.filter(m=>m.title.toLowerCase().includes(qq)||m.location.toLowerCase().includes(qq)||m.note.toLowerCase().includes(qq)||m.tags.some(t=>t.includes(qq))||m.people.some(p=>p.toLowerCase().includes(qq))||(m.music&&(m.music.title.toLowerCase().includes(qq)||m.music.artist.toLowerCase().includes(qq))));
+    }
+    if(filter==='people') res=res.filter(m=>m.people.length>0);
+    if(filter==='music')  res=res.filter(m=>m.music);
+    if(filter==='solo')   res=res.filter(m=>m.people.length===0);
+    if(filter==='special') res=res.filter(m=>m.tags.includes('especial'));
+    return res;
+  },[q,filter]);
+
+  return (
+    <div className="page" style={{overflowY:'auto'}}>
+      <SB/>
+      <div style={{padding:'8px 20px 16px'}}>
+        <h1 className="t-h1" style={{marginBottom:4}}>Recall</h1>
+        <p style={{fontSize:13,color:'var(--tx3)'}}>{memories.length} memórias capturadas</p>
+      </div>
+      <div className="srch">
+        <span style={{fontSize:16,color:'var(--tx3)'}}>⊙</span>
+        <input placeholder="Lembra quando... lugar, pessoa, música" value={q} onChange={e=>setQ(e.target.value)}/>
+        {q&&<button onClick={()=>setQ('')} style={{background:'none',border:'none',color:'var(--tx3)',cursor:'pointer',fontSize:16,padding:0}}>✕</button>}
+      </div>
+      <div className="chips">
+        {FILTERS.map(f=><button key={f.id} className={`chip ${filter===f.id?'on':''}`} onClick={()=>setFilter(f.id)}>{f.label}</button>)}
+      </div>
+      {!q&&(
+        <div style={{margin:'4px 20px 16px',padding:'10px 14px',background:'var(--pd)',borderRadius:12,border:'1px solid rgba(124,58,237,.18)',display:'flex',gap:10,alignItems:'center'}}>
+          <span>✦</span>
+          <span style={{fontSize:12,color:'var(--pl)'}}>Tente: <em>"show"</em>, <em>"praia"</em>, <em>"Radiohead"</em></span>
+        </div>
+      )}
+      {list.length>0?(
+        <div className="grid2">
+          {list.map(m=>(
+            <div key={m.id} style={{borderRadius:16,overflow:'hidden',position:'relative',cursor:'pointer',aspectRatio:'3/4'}} onClick={()=>go('detail',m)}>
+              <img src={m.photo} alt={m.title} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}} loading="lazy"/>
+              <div style={{position:'absolute',inset:0,background:'linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%)'}}/>
+              <div style={{position:'absolute',top:8,right:8,fontSize:18}}>{m.moodEmoji}</div>
+              <div style={{position:'absolute',bottom:0,left:0,right:0,padding:'10px 10px 12px'}}>
+                <div style={{fontSize:12,fontWeight:700,color:'#fff',lineHeight:1.3,marginBottom:3}}>{m.title}</div>
+                <div style={{fontSize:10,color:'rgba(255,255,255,.6)'}}>{m.dateDisplay}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ):(
+        <div style={{textAlign:'center',padding:'60px 40px'}}>
+          <div style={{fontSize:48,marginBottom:16}}>🔍</div>
+          <p style={{fontWeight:600,marginBottom:8}}>Nenhuma memória encontrada</p>
+          <p style={{fontSize:13,color:'var(--tx3)'}}>Tente outro termo</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── ME CONTA ─────────────────────────────────────────────────────────────────
+function MeConta() {
+  const [active, setActive] = useState('q1');
+  const [draft, setDraft] = useState('');
+  const [saved, setSaved] = useState(false);
+  const cur = questions.find(q=>q.id===active)||questions[0];
+  const pending = questions.filter(q=>!q.answered);
+  const answered = questions.filter(q=>q.answered);
+
+  const save = ()=>{
+    if(!draft.trim()) return;
+    setSaved(true); setTimeout(()=>setSaved(false),2500); setDraft('');
+  };
+
+  return (
+    <div className="page" style={{overflowY:'auto'}}>
+      <SB/>
+      <div style={{padding:'8px 20px 20px',display:'flex',alignItems:'flex-start',justifyContent:'space-between'}}>
+        <div>
+          <h1 className="t-h1" style={{marginBottom:4}}>Me Conta</h1>
+          <p style={{fontSize:13,color:'var(--tx3)'}}>{answered.length} respostas · {pending.length} pendentes</p>
+        </div>
+        <div className="streak" style={{marginTop:4}}>🔥 {user.streak} dias</div>
+      </div>
+
+      {cur&&!cur.answered&&(
+        <div style={{margin:'0 20px 24px'}}>
+          <div className="qcard" style={{background:`linear-gradient(135deg,${cur.color}20,${cur.color}0d)`,border:`1px solid ${cur.color}30`,margin:0}}>
+            <div style={{fontSize:10,fontWeight:800,letterSpacing:1.2,textTransform:'uppercase',color:cur.color,marginBottom:10}}>Pergunta do dia · +{cur.xp} XP</div>
+            <p style={{fontSize:18,fontWeight:700,lineHeight:1.5,color:'var(--tx1)',marginBottom:12}}>{cur.question}</p>
+            <span className="tag" style={{background:cur.color+'18',color:cur.color,borderColor:cur.color+'40'}}>{cur.category}</span>
+            {cur.hint&&<p style={{marginTop:12,fontSize:12,color:'var(--tx3)',fontStyle:'italic',lineHeight:1.5}}>💡 {cur.hint}</p>}
+          </div>
+
+          <div style={{marginTop:16}}>
+            <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:8}}>Sua resposta</div>
+            {saved?(
+              <div style={{padding:20,background:'rgba(16,185,129,.1)',border:'1px solid rgba(16,185,129,.25)',borderRadius:14,textAlign:'center'}}>
+                <div style={{fontSize:28,marginBottom:6}}>✦</div>
+                <p style={{fontWeight:700,color:'#34D399',marginBottom:3}}>Memória salva!</p>
+                <p style={{fontSize:12,color:'var(--tx3)'}}>+{cur.xp} XP adicionados</p>
+              </div>
+            ):(
+              <>
+                <textarea className="inp" rows={5} placeholder="Escreva livremente... o Vivid vai guardar com carinho ✦" value={draft} onChange={e=>setDraft(e.target.value)} style={{borderRadius:14,marginBottom:10}}/>
+                <div style={{display:'flex',gap:8}}>
+                  <button className="btn btn-r btn-sm" onClick={save} disabled={!draft.trim()} style={{flex:1,borderRadius:14}}>Salvar resposta ✦</button>
+                  <button className="btn btn-gh btn-sm" onClick={()=>{const n=pending.find(q=>q.id!==cur.id);if(n)setActive(n.id)}} style={{width:'auto',borderRadius:14,padding:'9px 14px'}}>Pular</button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      {pending.filter(q=>q.id!==active).length>0&&(
+        <div style={{margin:'0 0 24px'}}>
+          <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',padding:'0 20px',marginBottom:10}}>Próximas perguntas</div>
+          {pending.filter(q=>q.id!==active).map(q=>(
+            <div key={q.id} className="ml" onClick={()=>{setActive(q.id);window.scrollTo({top:0,behavior:'smooth'})}}>
+              <div style={{width:42,height:42,borderRadius:12,background:q.color+'20',display:'flex',alignItems:'center',justifyContent:'center',fontSize:20,flexShrink:0}}>✦</div>
+              <div style={{flex:1,minWidth:0}}>
+                <div style={{fontSize:13,fontWeight:600,lineHeight:1.4,overflow:'hidden',display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical'}}>{q.question}</div>
+                <div style={{fontSize:11,color:'var(--tx3)',marginTop:2}}>{q.category} · +{q.xp} XP</div>
+              </div>
+              <span style={{color:'var(--tx3)',fontSize:16}}>›</span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {answered.length>0&&(
+        <>
+          <div style={{height:1,background:'var(--bo)',margin:'0 20px 20px'}}/>
+          <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',padding:'0 20px',marginBottom:12}}>Respondidas — {answered.length}</div>
+          {answered.map(q=>(
+            <div key={q.id} style={{margin:'0 20px 12px',background:'var(--s1)',border:'1px solid var(--bo)',borderRadius:16,overflow:'hidden'}}>
+              <div style={{padding:'14px 16px 10px',borderBottom:'1px solid var(--bo)'}}>
+                <div style={{fontSize:10,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:q.color,marginBottom:5}}>{q.category}</div>
+                <p style={{fontSize:13,fontWeight:600,color:'var(--tx2)',lineHeight:1.4}}>{q.question}</p>
+              </div>
+              <div style={{padding:'12px 16px'}}>
+                <p style={{fontSize:13,lineHeight:1.7,color:'var(--tx1)'}}>{q.answer}</p>
+                <p style={{fontSize:11,color:'var(--tx3)',marginTop:8}}>📅 {new Date(q.answeredDate+'T00:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</p>
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
+// ─── PROFILE ─────────────────────────────────────────────────────────────────
+function Profile({go}) {
+  const xpPct = Math.round(user.xp/user.xpMax*100);
+  return (
+    <div className="page" style={{overflowY:'auto'}}>
+      <SB/>
+      <div style={{padding:'16px 20px 24px',display:'flex',flexDirection:'column',alignItems:'center',textAlign:'center'}}>
+        <div className="av" style={{marginBottom:16}}>{user.avatar}</div>
+        <h2 className="t-h2" style={{marginBottom:2}}>{user.name}</h2>
+        <p style={{fontSize:13,color:'var(--tx3)',marginBottom:12}}>Membro desde {user.joinDate}</p>
+        <div style={{display:'flex',gap:8}}>
+          <div className="streak">🔥 {user.streak} dias</div>
+          <div className="lvl">✦ Lv {user.level} — {user.levelName}</div>
+        </div>
+      </div>
+
+      {/* XP */}
+      <div style={{margin:'0 20px 28px',background:'var(--s1)',borderRadius:20,padding:'18px',border:'1px solid var(--bo)'}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginBottom:10}}>
+          <div>
+            <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:2}}>Experiência</div>
+            <div style={{fontSize:15,fontWeight:700,color:'var(--pl)'}}>Nível {user.level} — {user.levelName}</div>
+          </div>
+          <div style={{textAlign:'right'}}>
+            <div style={{fontSize:13,fontWeight:700}}>{user.xp.toLocaleString()} XP</div>
+            <div style={{fontSize:11,color:'var(--tx3)'}}>de {user.xpMax.toLocaleString()}</div>
+          </div>
+        </div>
+        <div className="pbar" style={{height:8,marginBottom:6}}>
+          <div className="pbar-f" style={{width:`${xpPct}%`,background:'linear-gradient(to right,#7C3AED,#A78BFA)'}}/>
+        </div>
+        <div style={{fontSize:12,color:'var(--tx3)'}}>{(user.xpMax-user.xp)} XP para <strong style={{color:'var(--tx2)'}}>Nível {user.level+1} — {user.nextLevelName}</strong></div>
+      </div>
+
+      {/* Stats */}
+      <div style={{padding:'0 20px',marginBottom:28}}>
+        <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:12}}>Estatísticas</div>
+        <div style={{display:'flex',gap:10}}>
+          {[{v:user.totalMemories,l:'memórias',e:'✦'},{v:user.totalPlaces,l:'lugares',e:'📍'},{v:user.totalPeople,l:'pessoas',e:'👥'}].map(s=>(
+            <div key={s.l} style={{flex:1,background:'var(--s1)',border:'1px solid var(--bo)',borderRadius:16,padding:'16px 12px',textAlign:'center'}}>
+              <div style={{fontSize:20,marginBottom:4}}>{s.e}</div>
+              <div style={{fontSize:22,fontWeight:900,color:'var(--pl)',marginBottom:2}}>{s.v}</div>
+              <div style={{fontSize:11,color:'var(--tx3)',fontWeight:500}}>{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Emotional Profile */}
+      <div style={{padding:'0 20px',marginBottom:28}}>
+        <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',marginBottom:14}}>Perfil Emocional</div>
+        {emotionalThemes.map((t,i)=>(
+          <div key={t.name} style={{marginBottom:14}}>
+            <div style={{display:'flex',justifyContent:'space-between',marginBottom:5}}>
+              <span style={{fontSize:13,fontWeight:500}}>{t.emoji} {t.name}</span>
+              <span style={{fontSize:12,fontWeight:700,color:'var(--pl)'}}>{t.pct}%</span>
+            </div>
+            <div className="pbar" style={{height:6}}>
+              <div className="pbar-f" style={{width:`${t.pct}%`,background:`hsl(${260-i*25},70%,65%)`}}/>
+            </div>
+          </div>
+        ))}
+        <p style={{fontSize:12,color:'var(--tx3)',marginTop:8,fontStyle:'italic'}}>Baseado em {user.totalMemories} memórias</p>
+      </div>
+
+      {/* Achievements */}
+      <div style={{padding:'0 20px',marginBottom:28}}>
+        <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:14}}>
+          <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)'}}>Conquistas</div>
+          <span style={{fontSize:12,color:'var(--pl)',fontWeight:600}}>{achievements.filter(a=>a.unlocked).length}/{achievements.length}</span>
+        </div>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:10}}>
+          {achievements.map(a=>(
+            <div key={a.id} className={`badge ${a.unlocked?'on':'off'}`}>
+              <div style={{fontSize:28,lineHeight:1}}>{a.emoji}</div>
+              <div style={{fontSize:11,fontWeight:700,color:a.unlocked?'var(--tx1)':'var(--tx3)'}}>{a.name}</div>
+              <div style={{fontSize:10,color:'var(--tx3)',textAlign:'center',lineHeight:1.3}}>{a.desc}</div>
+              {!a.unlocked&&<div style={{fontSize:10}}>🔒</div>}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Recent memories strip */}
+      <div style={{marginBottom:8}}>
+        <div style={{fontSize:11,fontWeight:700,letterSpacing:.8,textTransform:'uppercase',color:'var(--tx3)',padding:'0 20px',marginBottom:12}}>Memórias recentes</div>
+        <div className="hsc">
+          {memories.slice(0,5).map(m=>(
+            <div key={m.id} style={{width:80,flexShrink:0,cursor:'pointer',textAlign:'center'}} onClick={()=>go('detail',m)}>
+              <div style={{width:80,height:80,borderRadius:16,overflow:'hidden',marginBottom:6}}>
+                <img src={m.photo} alt={m.title} style={{width:'100%',height:'100%',objectFit:'cover'}} loading="lazy"/>
+              </div>
+              <div style={{fontSize:10,color:'var(--tx3)',overflow:'hidden',whiteSpace:'nowrap',textOverflow:'ellipsis',maxWidth:80}}>{m.title}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p style={{textAlign:'center',padding:'24px 20px 8px',fontSize:11,color:'var(--tx3)'}}>Vivid v0.1 — Prototype · Feito com ✦</p>
+    </div>
+  );
+}
+
+// ─── APP ──────────────────────────────────────────────────────────────────────
+function App() {
+  const [page, setPage] = useState('onboarding');
+  const [mem, setMem] = useState(null);
+  const [prev, setPrev] = useState('home');
+
+  const go = (to, m=null) => {
+    if(m) setMem(m);
+    if(to==='detail') setPrev(page);
+    setPage(to);
+    window.scrollTo({top:0,behavior:'instant'});
+  };
+
+  const showNav = ['home','recall','meconta','profile'].includes(page);
+
+  return (
+    <div className="pw">
+      {page==='onboarding' && <Onboarding onDone={()=>go('home')}/>}
+      {page==='home'       && <Home go={go}/>}
+      {page==='detail'     && <Detail m={mem} onBack={()=>go(prev)} go={go}/>}
+      {page==='recall'     && <Recall go={go}/>}
+      {page==='meconta'    && <MeConta/>}
+      {page==='profile'    && <Profile go={go}/>}
+      {showNav && <Nav cur={page} go={go}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
